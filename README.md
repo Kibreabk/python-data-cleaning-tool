@@ -259,3 +259,8 @@ Senior Statistics student · Addis Ababa University
 
 This is an independent portfolio project demonstrating Python data cleaning,
 statistical quality checks, reproducible workflows, and client-ready reporting.
+## Live application
+
+[Launch the interactive Data Quality Automation Toolkit](https://python-data-cleaning-tool-bpekqk5rtldtkangsebbxt.streamlit.app/)
+
+Upload a CSV or Excel file, apply configurable cleaning rules, inspect before-and-after quality results, and download the cleaned data and audit report.
