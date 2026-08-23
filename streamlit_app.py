@@ -29,8 +29,10 @@ st.markdown(
       .block-container {max-width: 1250px; padding-top: 2rem;}
       [data-testid="stMetric"] {background:#f7fafc;border:1px solid #dce4ec;
         border-radius:12px;padding:15px 18px;}
+      [data-testid="stMetric"], [data-testid="stMetric"] * {color:#0b132b !important;}
       .safety-note {background:#eef8f6;border-left:5px solid #118c7e;
-        border-radius:8px;padding:12px 15px;margin:8px 0 18px;}
+        border-radius:8px;padding:12px 15px;margin:8px 0 18px;color:#0b132b !important;}
+      .safety-note * {color:#0b132b !important;}
     </style>
     """,
     unsafe_allow_html=True,
@@ -55,6 +57,21 @@ def demo_inputs() -> tuple[pd.DataFrame, dict, str]:
 
 def dataframe_csv(frame: pd.DataFrame) -> bytes:
     return frame.to_csv(index=False).encode("utf-8")
+
+
+def display_safe_dataframe(frame: pd.DataFrame) -> pd.DataFrame:
+    """Convert nested object cells to readable text for Arrow/Streamlit."""
+    safe = frame.copy()
+    nested_types = (list, tuple, set, dict)
+    for column in safe.columns:
+        contains_nested = safe[column].map(lambda value: isinstance(value, nested_types)).any()
+        if contains_nested:
+            safe[column] = safe[column].map(
+                lambda value: ", ".join(map(str, value)) if isinstance(value, (list, tuple, set))
+                else str(value) if isinstance(value, dict)
+                else value
+            )
+    return safe
 
 
 with st.sidebar:
@@ -147,7 +164,7 @@ with overview:
         )
         st.bar_chart(scores.set_index("stage"), y="score")
     st.subheader("Change log")
-    st.dataframe(result.change_log, use_container_width=True, hide_index=True)
+    st.dataframe(display_safe_dataframe(result.change_log), use_container_width=True, hide_index=True)
 
 with issues:
     st.subheader("Issues detected in source data")
@@ -155,7 +172,7 @@ with issues:
     if issue_frame.empty:
         st.success("No configured quality issues were detected.")
     else:
-        st.dataframe(issue_frame, use_container_width=True, hide_index=True)
+        st.dataframe(display_safe_dataframe(issue_frame), use_container_width=True, hide_index=True)
     st.caption("An issue can require review even when the cleaner intentionally leaves it unchanged.")
 
 with comparison:
@@ -165,7 +182,8 @@ with comparison:
     st.dataframe(result.data.head(25), use_container_width=True, hide_index=True)
 
 with profiles:
-    st.dataframe(pd.DataFrame(result.audit_after.column_profiles), use_container_width=True, hide_index=True)
+    profile_frame = pd.DataFrame(result.audit_after.column_profiles)
+    st.dataframe(display_safe_dataframe(profile_frame), use_container_width=True, hide_index=True)
 
 with downloads:
     report_html = build_html_report(result, title=f"Cleaning Report — {source_name}")
@@ -197,4 +215,3 @@ with downloads:
         mime="text/html",
         use_container_width=True,
     )
-
