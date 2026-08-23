@@ -1,0 +1,20 @@
+step,action,column,affected_rows,details,examples_before,examples_after
+1,add_lineage,__source_row__,190,Stored the original file row number for traceability.,[],[]
+2,normalize_column_names,,12,Converted headers to unique snake_case names.,"['__source_row__', ' Sample ID ', 'Cultivar ', 'Alcohol (%)']","['source_row', 'sample_id', 'cultivar', 'alcohol_pct']"
+3,standardize_missing,magnesium_mg_l,4,Converted configured missing-value tokens to null.,"['--', '?', 'missing']",['<null>']
+4,standardize_missing,hue,3,Converted configured missing-value tokens to null.,"['missing', '--', '?']",['<null>']
+5,standardize_missing,proline_value,2,Converted configured missing-value tokens to null.,"['?', 'missing']",['<null>']
+6,trim_whitespace,cultivar,7,Removed leading and trailing whitespace.,"[' Cultivar B ', ' Cultivar C ', ' Cultivar A ']","['Cultivar B', 'Cultivar C', 'Cultivar A']"
+7,standardize_case,cultivar,20,Applied title case.,"['cultivar a', 'CULTIVAR-A', 'cultivar b', 'CULTIVAR-C']","['Cultivar A', 'Cultivar-A', 'Cultivar B', 'Cultivar-C']"
+8,map_categories,cultivar,12,Mapped configured category variants to canonical values.,"['Cultivar-A', 'Cultivar-C', 'Cultivar-B']","['Cultivar A', 'Cultivar C', 'Cultivar B']"
+9,set_invalid_missing,alcohol_pct,3,Replaced out-of-range values with null before imputation.,"['-7.1', '-4.2', '31.5']",['<null>']
+10,parse_numeric,magnesium_mg_l,3,Removed formatting characters and converted values to numeric.,['999'],['999.0']
+11,set_invalid_missing,magnesium_mg_l,3,Replaced out-of-range values with null before imputation.,['999.0'],['<null>']
+12,parse_numeric,proline_value,45,Removed formatting characters and converted values to numeric.,"['1,680', '1,045', '1,515', '1,320']","['1680', '1045', '1515', '1320']"
+13,impute_median,alcohol_pct,3,Filled missing values with np.float64(13.05).,['<null>'],[np.float64(13.05)]
+14,impute_median,magnesium_mg_l,10,Filled missing values with np.float64(98.0).,['<null>'],[np.float64(98.0)]
+15,impute_median,hue,7,Filled missing values with np.float64(0.96).,['<null>'],[np.float64(0.96)]
+16,impute_median,proline_value,5,Filled missing values with np.float64(678.0).,['<null>'],[np.float64(678.0)]
+17,drop_exact_duplicates,,12,Removed exact duplicate records while preserving the first occurrence.,[],[]
+18,flag_outliers,malic_acid,3,Added 'malic_acid_outlier' using 1.5x IQR bounds; values were not removed.,"['5.65', '5.51', '5.8']",[]
+19,flag_outliers,color_intensity,4,Added 'color_intensity_outlier' using 1.5x IQR bounds; values were not removed.,"['10.68', '11.75', '13.0', '10.8']",[]

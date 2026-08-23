@@ -1,0 +1,137 @@
+version: 1
+
+settings:
+  normalize_column_names: true
+  standardize_missing_tokens: true
+  missing_tokens: ["", "NA", "N/A", "null", "None", "missing", "?", "-", "--"]
+  trim_whitespace: true
+  infer_numeric_columns: true
+  numeric_inference_threshold: 0.85
+  drop_exact_duplicates: true
+  duplicate_keep: first
+  duplicate_keys: [sample_id]
+  drop_duplicate_keys: false
+  preserve_source_row: true
+
+column_rules:
+  sample_id:
+    type: string
+    required: true
+    unique: true
+    case: upper
+    regex: "^WINE-[0-9]{4}$"
+
+  cultivar:
+    type: string
+    required: true
+    case: title
+    allowed_values: [Cultivar A, Cultivar B, Cultivar C]
+    mapping:
+      cultivar-a: Cultivar A
+      cultivar a: Cultivar A
+      class 0: Cultivar A
+      cultivar-b: Cultivar B
+      cultivar b: Cultivar B
+      class 1: Cultivar B
+      cultivar-c: Cultivar C
+      cultivar c: Cultivar C
+      class 2: Cultivar C
+
+  alcohol_pct:
+    type: numeric
+    required: true
+    min: 0
+    max: 25
+    invalid_action: set_missing
+    impute: median
+
+  malic_acid:
+    type: numeric
+    min: 0
+    max: 10
+    invalid_action: set_missing
+    impute: median
+
+  ash:
+    type: numeric
+    min: 0
+    max: 5
+    invalid_action: set_missing
+    impute: median
+
+  alcalinity_of_ash:
+    type: numeric
+    min: 0
+    max: 50
+    invalid_action: set_missing
+    impute: median
+
+  magnesium_mg_l:
+    type: numeric
+    min: 0
+    max: 300
+    invalid_action: set_missing
+    impute: median
+
+  total_phenols:
+    type: numeric
+    min: 0
+    max: 10
+    invalid_action: set_missing
+    impute: median
+
+  flavanoids:
+    type: numeric
+    min: 0
+    max: 10
+    invalid_action: set_missing
+    impute: median
+
+  nonflavanoid_phenols:
+    type: numeric
+    min: 0
+    max: 2
+    invalid_action: set_missing
+    impute: median
+
+  proanthocyanins:
+    type: numeric
+    min: 0
+    max: 6
+    invalid_action: set_missing
+    impute: median
+
+  color_intensity:
+    type: numeric
+    min: 0
+    max: 20
+    invalid_action: set_missing
+    impute: median
+
+  hue:
+    type: numeric
+    min: 0
+    max: 2
+    invalid_action: set_missing
+    impute: median
+
+  od280_od315_of_diluted_wines:
+    type: numeric
+    min: 0
+    max: 6
+    invalid_action: set_missing
+    impute: median
+
+  proline_value:
+    type: numeric
+    min: 0
+    max: 3000
+    invalid_action: set_missing
+    impute: median
+
+outliers:
+  method: iqr
+  factor: 1.5
+  action: flag
+  columns: [malic_acid, color_intensity, proline_value]
+

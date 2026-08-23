@@ -1,0 +1,443 @@
+{
+  "rows": 178,
+  "columns": 18,
+  "quality_score": 100.0,
+  "summary": {
+    "missing_cells": 0,
+    "exact_duplicate_rows": 0,
+    "duplicate_rows_including_originals": 0,
+    "invalid_cells": 0,
+    "consistency_issues": 0,
+    "potential_outliers": 21,
+    "issue_count": 7,
+    "high_severity_issues": 0,
+    "completeness_score": 100.0,
+    "uniqueness_score": 100.0,
+    "validity_score": 100.0,
+    "consistency_score": 100.0
+  },
+  "column_profiles": [
+    {
+      "column": "source_row",
+      "source_dtype": "int64",
+      "inferred_type": "numeric",
+      "rows": 178,
+      "missing": 0,
+      "missing_pct": 0.0,
+      "unique": 178,
+      "whitespace_issues": 0,
+      "case_variant_rows": 0,
+      "numeric_parse_ratio": null,
+      "potential_outliers": 0,
+      "sample_values": [
+        "2",
+        "3",
+        "4",
+        "5"
+      ]
+    },
+    {
+      "column": "sample_id",
+      "source_dtype": "string",
+      "inferred_type": "text",
+      "rows": 178,
+      "missing": 0,
+      "missing_pct": 0.0,
+      "unique": 178,
+      "whitespace_issues": 0,
+      "case_variant_rows": 0,
+      "numeric_parse_ratio": 0.0,
+      "potential_outliers": 0,
+      "sample_values": [
+        "WINE-0019",
+        "WINE-0178",
+        "WINE-0077",
+        "WINE-0174"
+      ]
+    },
+    {
+      "column": "cultivar",
+      "source_dtype": "object",
+      "inferred_type": "text",
+      "rows": 178,
+      "missing": 0,
+      "missing_pct": 0.0,
+      "unique": 3,
+      "whitespace_issues": 0,
+      "case_variant_rows": 0,
+      "numeric_parse_ratio": 0.0,
+      "potential_outliers": 0,
+      "sample_values": [
+        "Cultivar A",
+        "Cultivar C",
+        "Cultivar B"
+      ]
+    },
+    {
+      "column": "alcohol_pct",
+      "source_dtype": "float64",
+      "inferred_type": "numeric",
+      "rows": 178,
+      "missing": 0,
+      "missing_pct": 0.0,
+      "unique": 123,
+      "whitespace_issues": 0,
+      "case_variant_rows": 0,
+      "numeric_parse_ratio": null,
+      "potential_outliers": 0,
+      "sample_values": [
+        "14.19",
+        "14.13",
+        "13.03",
+        "13.71"
+      ]
+    },
+    {
+      "column": "malic_acid",
+      "source_dtype": "float64",
+      "inferred_type": "numeric",
+      "rows": 178,
+      "missing": 0,
+      "missing_pct": 0.0,
+      "unique": 133,
+      "whitespace_issues": 0,
+      "case_variant_rows": 0,
+      "numeric_parse_ratio": null,
+      "potential_outliers": 3,
+      "sample_values": [
+        "1.59",
+        "4.1",
+        "0.9",
+        "5.65"
+      ]
+    },
+    {
+      "column": "ash",
+      "source_dtype": "float64",
+      "inferred_type": "numeric",
+      "rows": 178,
+      "missing": 0,
+      "missing_pct": 0.0,
+      "unique": 79,
+      "whitespace_issues": 0,
+      "case_variant_rows": 0,
+      "numeric_parse_ratio": null,
+      "potential_outliers": 3,
+      "sample_values": [
+        "2.48",
+        "2.74",
+        "1.71",
+        "2.45"
+      ]
+    },
+    {
+      "column": "alcalinity_of_ash",
+      "source_dtype": "float64",
+      "inferred_type": "numeric",
+      "rows": 178,
+      "missing": 0,
+      "missing_pct": 0.0,
+      "unique": 63,
+      "whitespace_issues": 0,
+      "case_variant_rows": 0,
+      "numeric_parse_ratio": null,
+      "potential_outliers": 4,
+      "sample_values": [
+        "16.5",
+        "24.5",
+        "16.0",
+        "20.5"
+      ]
+    },
+    {
+      "column": "magnesium_mg_l",
+      "source_dtype": "Float64",
+      "inferred_type": "numeric",
+      "rows": 178,
+      "missing": 0,
+      "missing_pct": 0.0,
+      "unique": 52,
+      "whitespace_issues": 0,
+      "case_variant_rows": 0,
+      "numeric_parse_ratio": null,
+      "potential_outliers": 4,
+      "sample_values": [
+        "108.0",
+        "96.0",
+        "86.0",
+        "95.0"
+      ]
+    },
+    {
+      "column": "total_phenols",
+      "source_dtype": "float64",
+      "inferred_type": "numeric",
+      "rows": 178,
+      "missing": 0,
+      "missing_pct": 0.0,
+      "unique": 97,
+      "whitespace_issues": 0,
+      "case_variant_rows": 0,
+      "numeric_parse_ratio": null,
+      "potential_outliers": 0,
+      "sample_values": [
+        "3.3",
+        "2.05",
+        "1.95",
+        "1.68"
+      ]
+    },
+    {
+      "column": "flavanoids",
+      "source_dtype": "float64",
+      "inferred_type": "numeric",
+      "rows": 178,
+      "missing": 0,
+      "missing_pct": 0.0,
+      "unique": 132,
+      "whitespace_issues": 0,
+      "case_variant_rows": 0,
+      "numeric_parse_ratio": null,
+      "potential_outliers": 0,
+      "sample_values": [
+        "3.93",
+        "0.76",
+        "2.03",
+        "0.61"
+      ]
+    },
+    {
+      "column": "nonflavanoid_phenols",
+      "source_dtype": "float64",
+      "inferred_type": "numeric",
+      "rows": 178,
+      "missing": 0,
+      "missing_pct": 0.0,
+      "unique": 39,
+      "whitespace_issues": 0,
+      "case_variant_rows": 0,
+      "numeric_parse_ratio": null,
+      "potential_outliers": 0,
+      "sample_values": [
+        "0.32",
+        "0.56",
+        "0.24",
+        "0.52"
+      ]
+    },
+    {
+      "column": "proanthocyanins",
+      "source_dtype": "float64",
+      "inferred_type": "numeric",
+      "rows": 178,
+      "missing": 0,
+      "missing_pct": 0.0,
+      "unique": 101,
+      "whitespace_issues": 0,
+      "case_variant_rows": 0,
+      "numeric_parse_ratio": null,
+      "potential_outliers": 2,
+      "sample_values": [
+        "1.86",
+        "1.35",
+        "1.46",
+        "1.06"
+      ]
+    },
+    {
+      "column": "color_intensity",
+      "source_dtype": "float64",
+      "inferred_type": "numeric",
+      "rows": 178,
+      "missing": 0,
+      "missing_pct": 0.0,
+      "unique": 132,
+      "whitespace_issues": 0,
+      "case_variant_rows": 0,
+      "numeric_parse_ratio": null,
+      "potential_outliers": 4,
+      "sample_values": [
+        "8.7",
+        "9.2",
+        "4.6",
+        "7.7"
+      ]
+    },
+    {
+      "column": "hue",
+      "source_dtype": "Float64",
+      "inferred_type": "numeric",
+      "rows": 178,
+      "missing": 0,
+      "missing_pct": 0.0,
+      "unique": 77,
+      "whitespace_issues": 0,
+      "case_variant_rows": 0,
+      "numeric_parse_ratio": null,
+      "potential_outliers": 1,
+      "sample_values": [
+        "1.23",
+        "0.61",
+        "1.19",
+        "0.64"
+      ]
+    },
+    {
+      "column": "od280_od315_of_diluted_wines",
+      "source_dtype": "float64",
+      "inferred_type": "numeric",
+      "rows": 178,
+      "missing": 0,
+      "missing_pct": 0.0,
+      "unique": 122,
+      "whitespace_issues": 0,
+      "case_variant_rows": 0,
+      "numeric_parse_ratio": null,
+      "potential_outliers": 0,
+      "sample_values": [
+        "2.82",
+        "1.6",
+        "2.48",
+        "1.74"
+      ]
+    },
+    {
+      "column": "proline_value",
+      "source_dtype": "Int64",
+      "inferred_type": "numeric",
+      "rows": 178,
+      "missing": 0,
+      "missing_pct": 0.0,
+      "unique": 118,
+      "whitespace_issues": 0,
+      "case_variant_rows": 0,
+      "numeric_parse_ratio": null,
+      "potential_outliers": 0,
+      "sample_values": [
+        "1680",
+        "678",
+        "392",
+        "740"
+      ]
+    },
+    {
+      "column": "malic_acid_outlier",
+      "source_dtype": "bool",
+      "inferred_type": "boolean",
+      "rows": 178,
+      "missing": 0,
+      "missing_pct": 0.0,
+      "unique": 2,
+      "whitespace_issues": 0,
+      "case_variant_rows": 0,
+      "numeric_parse_ratio": null,
+      "potential_outliers": 0,
+      "sample_values": [
+        "False",
+        "True"
+      ]
+    },
+    {
+      "column": "color_intensity_outlier",
+      "source_dtype": "bool",
+      "inferred_type": "boolean",
+      "rows": 178,
+      "missing": 0,
+      "missing_pct": 0.0,
+      "unique": 2,
+      "whitespace_issues": 0,
+      "case_variant_rows": 0,
+      "numeric_parse_ratio": null,
+      "potential_outliers": 0,
+      "sample_values": [
+        "False",
+        "True"
+      ]
+    }
+  ],
+  "issues": [
+    {
+      "code": "potential_outliers",
+      "severity": "info",
+      "message": "Potential outliers flagged with the 1.5x IQR rule; no automatic removal is implied.",
+      "count": 4,
+      "column": "alcalinity_of_ash",
+      "examples": [
+        "28.5",
+        "30.0",
+        "10.6"
+      ]
+    },
+    {
+      "code": "potential_outliers",
+      "severity": "info",
+      "message": "Potential outliers flagged with the 1.5x IQR rule; no automatic removal is implied.",
+      "count": 4,
+      "column": "color_intensity",
+      "examples": [
+        "10.68",
+        "11.75",
+        "13.0",
+        "10.8"
+      ]
+    },
+    {
+      "code": "potential_outliers",
+      "severity": "info",
+      "message": "Potential outliers flagged with the 1.5x IQR rule; no automatic removal is implied.",
+      "count": 4,
+      "column": "magnesium_mg_l",
+      "examples": [
+        "139.0",
+        "151.0",
+        "136.0",
+        "162.0"
+      ]
+    },
+    {
+      "code": "potential_outliers",
+      "severity": "info",
+      "message": "Potential outliers flagged with the 1.5x IQR rule; no automatic removal is implied.",
+      "count": 3,
+      "column": "ash",
+      "examples": [
+        "3.22",
+        "1.36",
+        "3.23"
+      ]
+    },
+    {
+      "code": "potential_outliers",
+      "severity": "info",
+      "message": "Potential outliers flagged with the 1.5x IQR rule; no automatic removal is implied.",
+      "count": 3,
+      "column": "malic_acid",
+      "examples": [
+        "5.65",
+        "5.51",
+        "5.8"
+      ]
+    },
+    {
+      "code": "potential_outliers",
+      "severity": "info",
+      "message": "Potential outliers flagged with the 1.5x IQR rule; no automatic removal is implied.",
+      "count": 2,
+      "column": "proanthocyanins",
+      "examples": [
+        "3.58",
+        "3.28"
+      ]
+    },
+    {
+      "code": "potential_outliers",
+      "severity": "info",
+      "message": "Potential outliers flagged with the 1.5x IQR rule; no automatic removal is implied.",
+      "count": 1,
+      "column": "hue",
+      "examples": [
+        "1.71"
+      ]
+    }
+  ]
+}

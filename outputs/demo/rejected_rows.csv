@@ -1,0 +1,13 @@
+__rejection_reason__,source_row,sample_id,cultivar,alcohol_pct,malic_acid,ash,alcalinity_of_ash,magnesium_mg_l,total_phenols,flavanoids,nonflavanoid_phenols,proanthocyanins,color_intensity,hue,od280_od315_of_diluted_wines,proline_value
+exact_duplicate;,36,WINE-0009,Cultivar A,14.83,1.64,2.17,14.0,97.0,2.8,2.98,0.29,1.98,5.2,1.08,2.85,1045
+exact_duplicate;,52,WINE-0033,Cultivar A,13.68,1.83,2.36,17.2,104.0,2.42,2.69,0.42,1.97,3.84,1.23,2.87,990
+exact_duplicate;,85,WINE-0176,Cultivar C,13.27,4.28,2.26,20.0,120.0,1.59,0.69,0.43,1.35,10.2,0.59,1.56,835
+exact_duplicate;,87,WINE-0137,Cultivar C,12.25,4.72,2.54,21.0,89.0,1.38,0.47,0.53,0.8,3.85,0.75,1.27,720
+exact_duplicate;,91,WINE-0155,Cultivar C,12.58,1.29,2.1,20.0,103.0,1.48,0.58,0.53,1.4,7.6,0.58,1.55,640
+exact_duplicate;,105,WINE-0145,Cultivar C,12.25,3.88,2.2,18.5,112.0,1.38,0.78,0.29,1.14,8.21,0.65,2.0,855
+exact_duplicate;,108,WINE-0092,Cultivar B,12.0,1.51,2.42,22.0,86.0,1.45,1.25,0.5,1.63,3.6,1.05,2.65,450
+exact_duplicate;,118,WINE-0139,Cultivar C,13.49,3.59,2.19,19.5,98.0,1.62,0.48,0.58,0.88,5.7,0.81,1.82,580
+exact_duplicate;,161,WINE-0084,Cultivar B,13.05,3.86,2.32,22.5,98.0,1.65,1.59,0.61,1.62,4.8,0.84,2.01,515
+exact_duplicate;,165,WINE-0031,Cultivar A,13.73,1.5,2.7,22.5,101.0,3.0,3.25,0.29,2.38,5.7,1.19,2.71,1285
+exact_duplicate;,166,WINE-0178,Cultivar C,14.13,4.1,2.74,24.5,96.0,2.05,0.76,0.56,1.35,9.2,0.61,1.6,678
+exact_duplicate;,188,WINE-0079,Cultivar B,12.33,0.99,1.95,14.8,136.0,1.9,1.85,0.35,2.76,3.4,1.06,2.31,750

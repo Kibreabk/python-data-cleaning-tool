@@ -1,0 +1,48 @@
+version: 1
+
+settings:
+  normalize_column_names: true
+  standardize_missing_tokens: true
+  missing_tokens: ["", "NA", "N/A", "null", "None", "missing", "?", "-", "--"]
+  trim_whitespace: true
+  infer_numeric_columns: true
+  numeric_inference_threshold: 0.85
+  drop_exact_duplicates: true
+  duplicate_keep: first
+  duplicate_keys: [record_id]
+  drop_duplicate_keys: false
+  preserve_source_row: true
+
+column_rules:
+  record_id:
+    type: string
+    required: true
+    unique: true
+
+  amount:
+    type: numeric
+    min: 0
+    max: 1000000
+    invalid_action: set_missing
+    impute: median
+
+  status:
+    type: string
+    case: title
+    allowed_values: [Active, Inactive]
+    mapping:
+      active: Active
+      yes: Active
+      inactive: Inactive
+      no: Inactive
+
+  transaction_date:
+    type: date
+    format: "%Y-%m-%d"
+
+outliers:
+  method: iqr
+  factor: 1.5
+  action: flag
+  columns: [amount]
+
